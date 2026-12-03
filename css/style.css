@@ -1,0 +1,1777 @@
+/* ==========================================================================
+   ระบบดูแลต้นไม้ส่วนตัว - Plantory (Grow with Love)
+   Main Stylesheet: โทนสีขาวและเขียวสดชื่น ทันสมัย (Modern Botanical White & Green)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Modern Botanical Greens (สีเขียวธรรมชาติ สดชื่น พรีเมียม ทันสมัย)
+     ------------------------------------------------------------------------ */
+  --color-green-primary: #389e58;      /* เขียวใบไม้สดใสหลัก ทันสมัย */
+  --color-green-dark: #1b4d2e;         /* เขียวเข้ม สำหรับหัวข้อให้อ่านง่าย */
+  --color-green-light: #72be88;        /* เขียวพาสเทลสดใสสำหรับปุ่มหลักตามรูปต้นฉบับ */
+  --color-green-hover: #2f874b;        /* เขียวเข้มขึ้นเมื่อ Hover */
+  --color-green-soft: #edf7f0;         /* เขียวพาสเทลอ่อนมากสำหรับพื้นหลังการ์ด */
+  --color-green-fade: #f4fbf6;         /* เขียวประกายขาวสะอาดตา */
+  --color-green-mint: #9adbb0;         /* เขียวมินต์นุ่มนวล */
+  --color-pill-tag: #9fe2a9;           /* ป้ายแท็กสีเขียวสดใสตามภาพตัวอย่าง */
+  --color-pill-card: #d1f1da;          /* การ์ดคำอธิบายสีเขียวอ่อนตามภาพ */
+
+  /* ------------------------------------------------------------------------
+     2. Neutral Aliases (ปรับสีกลุ่มเดิมให้เชื่อมโยงกับโทนขาว-เขียวทันสมัย)
+     ------------------------------------------------------------------------ */
+  --color-brown-primary: #389e58;      /* แมปแทนที่สีน้ำตาลเดิมด้วยเขียวสดชื่น */
+  --color-brown-dark: #1b4d2e;         /* แมปแทนที่สีน้ำตาลเข้มเดิมด้วยเขียวเข้ม */
+  --color-brown-light: #72be88;        /* แมปแทนที่สีน้ำตาลอ่อนเดิม */
+  --color-brown-soft: #edf7f0;         /* แมปแทนที่สีน้ำตาลครีมเดิม */
+  --color-brown-border: #d4ecd8;       /* เส้นขอบโทนเขียวพาสเทลกลมกลืน */
+
+  /* ------------------------------------------------------------------------
+     3. Crisp Whites & Slate Modern Grays (สีขาวบริสุทธิ์และเทาสเลทอ่านง่าย)
+     ------------------------------------------------------------------------ */
+  --bg-app: #f7fbf8;                   /* สีพื้นหลังแอป สีขาวเจือเขียวมินต์จางๆ สะอาดตา */
+  --bg-surface: #ffffff;               /* สีขาวบริสุทธิ์สำหรับพื้นผิวการ์ด */
+  --bg-surface-alt: #f9fcf9;           /* สีขาวนวลสะอาดสำหรับส่วนย่อย */
+  --text-main: #1e293b;                /* สีตัวอักษรหลัก Slate 800 อ่านง่ายคมชัด */
+  --text-muted: #52656d;               /* สีตัวอักษรรอง Slate 600 */
+  --text-light: #8fa397;               /* สีตัวอักษรจาง */
+  --border-color: #e2ede5;             /* สีเส้นขอบธรรมชาติขาว-เขียว */
+  --border-focus: #389e58;
+
+  /* Status Colors */
+  --status-overdue-text: #dc2626;      /* สีแดงแจ้งเตือนทันสมัย */
+  --status-overdue-bg: #fef2f2;
+  --status-overdue-border: #fecaca;
+
+  --status-today-text: #d97706;        /* สีส้มอำพันสำหรับงานวันนี้ */
+  --status-today-bg: #fffbeb;
+  --status-today-border: #fde68a;
+
+  --status-done-text: #166534;         /* สีเขียวสดชื่น */
+  --status-done-bg: #f0fdf4;
+  --status-done-border: #bbf7d0;
+
+  --status-info-text: #0d9488;
+  --status-info-bg: #f0fdfa;
+  --status-info-border: #99f6e4;
+
+  /* Shadows & Radius (มิติเงาโทนเขียวจาง สไตล์โมเดิร์น) */
+  --shadow-sm: 0 1px 3px rgba(27, 77, 46, 0.05), 0 1px 2px rgba(27, 77, 46, 0.03);
+  --shadow-md: 0 6px 18px -2px rgba(27, 77, 46, 0.08), 0 2px 6px -1px rgba(27, 77, 46, 0.04);
+  --shadow-lg: 0 16px 36px -4px rgba(27, 77, 46, 0.12), 0 6px 12px -2px rgba(27, 77, 46, 0.05);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --nav-height: 70px;
+  --max-content-width: 1040px;
+
+  --font-family: 'Prompt', 'Sarabun', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Reset & Base Setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.55;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding-bottom: calc(var(--nav-height) + 20px);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-green-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--color-green-dark);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   แถบแจ้งเตือนโหมดจำลอง (Prototype Warning Banner)
+   ========================================================================== */
+
+.prototype-banner {
+  background: linear-gradient(90deg, #edf7f0 0%, #e2f4e7 100%);
+  color: #1b4d2e;
+  border-bottom: 1px solid #d2edd7;
+  font-size: 13px;
+  padding: 7px 12px;
+  text-align: center;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 110;
+}
+
+.prototype-banner .pill {
+  background-color: var(--color-green-primary);
+  color: white;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   Header แถบหัวระบบ
+   ========================================================================== */
+
+.app-header {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 31px;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 19.5px;
+  color: var(--color-green-dark);
+  cursor: pointer;
+}
+
+.brand-svg-logo {
+  width: 34px;
+  height: 34px;
+}
+
+.brand-text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  font-size: 19.5px;
+  color: var(--color-green-dark);
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: 12px;
+  color: var(--color-green-primary);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notification-btn {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  font-size: 18px;
+  transition: all 0.2s ease;
+  color: var(--color-green-dark);
+}
+
+.notification-btn:hover {
+  background: var(--color-green-soft);
+  border-color: var(--color-green-light);
+}
+
+.notification-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background-color: var(--status-overdue-text);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+.user-chip {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-green-soft);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 14.5px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--color-green-dark);
+}
+
+.user-chip:hover {
+  background: #def0e2;
+  border-color: var(--color-green-light);
+}
+
+/* ==========================================================================
+   หน้าที่หนึ่ง: ปรับเปลี่ยน UX/UI คล้ายในรูปต้นฉบับ (Screen 1 - Plantory)
+   โทนสีขาว เขียว สะอาด ทันสมัย พร้อมกรอบสมาร์ตโฟน ลวดลายก้อนเมฆ และใบไม้ปลิว
+   ========================================================================== */
+
+.plantory-welcome-screen {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 14px 40px;
+}
+
+/* Phone Device Container: จัดเรียงเครื่องจำลองและป้ายคำอธิบาย */
+.phone-device-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 410px;
+}
+
+/* Phone Mockup Frame: ดีไซน์ขอบเครื่องสีดำโค้งมนเหมือนสมาร์ตโฟนในรูปต้นฉบับ */
+.phone-device {
+  width: 100%;
+  max-width: 380px;
+  min-height: 680px;
+  background: #ffffff;
+  border-radius: 46px;
+  border: 11px solid #1a201c;
+  box-shadow: 
+    0 24px 50px -10px rgba(27, 77, 46, 0.22),
+    0 8px 18px -4px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 24px 28px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Phone Notch at the top */
+.phone-notch {
+  width: 136px;
+  height: 24px;
+  background-color: #1a201c;
+  border-radius: 0 0 16px 16px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 3px;
+}
+
+.phone-speaker {
+  width: 44px;
+  height: 4px;
+  background: #333d36;
+  border-radius: 4px;
+}
+
+.phone-camera {
+  width: 9px;
+  height: 9px;
+  background: #101913;
+  border: 1.5px solid #283a2d;
+  border-radius: 50%;
+}
+
+/* ลวดลายก้อนเมฆด้านบน (Cloud Backgrounds) */
+.cloud-bg {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.cloud-left {
+  top: 24px;
+  left: -20px;
+  width: 115px;
+  animation: cloudSway 8s infinite ease-in-out;
+}
+
+.cloud-right {
+  top: 44px;
+  right: -24px;
+  width: 135px;
+  animation: cloudSway 9s infinite ease-in-out reverse;
+}
+
+@keyframes cloudSway {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
+
+/* ลวดลายต้นไม้จางๆ พื้นหลัง (Background Trees Silhouette) */
+.trees-silhouette-bg {
+  position: absolute;
+  bottom: 120px;
+  left: 0;
+  right: 0;
+  height: 230px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+}
+
+/* ใบไม้ปลิวในอากาศ (Floating Falling Leaves) พร้อมแอนิเมชันพริ้วไหว */
+.floating-leaf {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  animation: floatLeaf 6s infinite ease-in-out;
+}
+
+.leaf-1 {
+  bottom: 74px;
+  left: 24px;
+  width: 22px;
+  animation-duration: 5.5s;
+  animation-delay: 0.2s;
+  opacity: 0.65;
+}
+
+.leaf-2 {
+  bottom: 40px;
+  left: 110px;
+  width: 18px;
+  animation-duration: 7s;
+  animation-delay: 1.2s;
+  opacity: 0.55;
+}
+
+.leaf-3 {
+  bottom: 84px;
+  right: 28px;
+  width: 21px;
+  animation-duration: 6.2s;
+  animation-delay: 0.5s;
+  opacity: 0.6;
+}
+
+.leaf-4 {
+  bottom: 130px;
+  right: 50px;
+  width: 16px;
+  animation-duration: 8s;
+  animation-delay: 2s;
+  opacity: 0.45;
+}
+
+.leaf-5 {
+  bottom: 140px;
+  left: 45px;
+  width: 17px;
+  animation-duration: 7.5s;
+  animation-delay: 1.8s;
+  opacity: 0.5;
+}
+
+@keyframes floatLeaf {
+  0% { transform: translateY(-8px) rotate(-6deg); }
+  50% { transform: translateY(8px) rotate(14deg); }
+  100% { transform: translateY(-8px) rotate(-6deg); }
+}
+
+/* โลโก้บ้านและใบไม้ตรงกลาง (Greenhouse Logo) */
+.plantory-brand-hero {
+  position: relative;
+  z-index: 5;
+  margin-top: 36px;
+  margin-bottom: 22px;
+}
+
+.greenhouse-logo-wrapper {
+  width: 114px;
+  height: 114px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.greenhouse-logo-wrapper:hover {
+  transform: scale(1.06);
+}
+
+.greenhouse-svg-icon {
+  width: 104px;
+  height: 104px;
+  filter: drop-shadow(0 4px 10px rgba(56, 158, 88, 0.15));
+}
+
+.plantory-title {
+  font-family: 'Prompt', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #2ea44f;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.plantory-tagline {
+  font-size: 17px;
+  font-weight: 500;
+  color: #5cb874;
+  letter-spacing: 0.3px;
+}
+
+/* โซนปุ่มดำเนินการหลัก (Auth Action Buttons) */
+.plantory-actions-group {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: auto;
+  margin-bottom: 8px;
+}
+
+/* ปุ่มแคปซูลทรงมนยาว (Pill Buttons) ตามรูปต้นฉบับ */
+.btn-plantory-primary {
+  background-color: #72be88;
+  color: #ffffff;
+  border: none;
+  padding: 15px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 17.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(114, 190, 136, 0.4);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+}
+
+.btn-plantory-primary:hover {
+  background-color: #5fb577;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(114, 190, 136, 0.5);
+}
+
+.btn-plantory-secondary {
+  background-color: #ffffff;
+  color: #389e58;
+  border: 2px solid #72be88;
+  padding: 13.5px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 17.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+}
+
+.btn-plantory-secondary:hover {
+  background-color: #edf7f0;
+  border-color: #389e58;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(114, 190, 136, 0.22);
+}
+
+/* เส้นคั่นข้อความ "หรือ" */
+.plantory-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 3px;
+  color: #94a3b8;
+  font-size: 15px;
+  font-weight: 500;
+  position: relative;
+  z-index: 5;
+}
+
+.plantory-divider::before,
+.plantory-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #e2ede5;
+  margin: 0 14px;
+}
+
+/* ปุ่มไอคอนโซเชียล Google, Apple, LINE */
+.social-login-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 6px;
+  position: relative;
+  z-index: 5;
+}
+
+.social-circle-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2ede5;
+  box-shadow: 0 3px 10px rgba(27, 77, 46, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.social-circle-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 6px 16px rgba(56, 158, 88, 0.18);
+  border-color: #72be88;
+}
+
+.social-circle-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ป้ายข้อความประกอบไดอะแกรมเหมือนในรูปต้นฉบับ */
+.welcome-diagram-annotations {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.diagram-pill-title {
+  background-color: #9fe2a9;
+  color: #164e26;
+  font-size: 16.5px;
+  font-weight: 700;
+  padding: 9px 24px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 8px rgba(22, 78, 38, 0.1);
+  text-align: center;
+  border: 1px solid #8ddba0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagram-pill-desc {
+  background-color: #d1f1da;
+  color: #1b5329;
+  font-size: 14.5px;
+  font-weight: 500;
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
+  text-align: center;
+  border: 1px solid #bce8c6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Slide-up Bottom Sheet สำหรับกรอกฟอร์มเข้าสู่ระบบ / สมัครสมาชิก */
+.auth-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(27, 77, 46, 0.42);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.auth-sheet-backdrop.active {
+  display: flex;
+}
+
+.auth-sheet-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 28px 28px 0 0;
+  padding: 24px 20px 30px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  animation: slideUpSheet 0.25s ease-out;
+}
+
+@keyframes slideUpSheet {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.auth-sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 4px;
+  margin: 0 auto 16px;
+}
+
+/* ==========================================================================
+   Main App Container & View Sections
+   ========================================================================== */
+
+.app-container {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.view-section {
+  display: none;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.view-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Screen Topbar with Back button */
+.screen-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--color-green-primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  transition: all 0.2s;
+}
+
+.btn-back:hover {
+  background-color: var(--color-green-soft);
+  text-decoration: none;
+}
+
+.screen-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-green-dark);
+}
+
+/* ==========================================================================
+   Buttons (โทนเขียว น้ำตาล ขาว)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background-color: var(--color-green-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-green-hover);
+  box-shadow: 0 4px 12px rgba(56, 158, 88, 0.28);
+}
+
+.btn-earth {
+  background-color: var(--color-green-dark);
+  color: #ffffff;
+}
+
+.btn-earth:hover {
+  background-color: #12371f;
+  box-shadow: 0 4px 12px rgba(27, 77, 46, 0.28);
+}
+
+.btn-secondary {
+  background-color: var(--color-green-soft);
+  color: var(--color-green-dark);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: #def0e2;
+  border-color: var(--color-green-light);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-green-primary);
+  border-color: var(--color-green-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-green-soft);
+}
+
+.btn-outline-brown {
+  background-color: transparent;
+  color: var(--color-green-primary);
+  border-color: var(--color-green-primary);
+}
+
+.btn-outline-brown:hover {
+  background-color: var(--color-green-soft);
+}
+
+.btn-danger {
+  background-color: var(--status-overdue-text);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+.btn-danger-outline {
+  background-color: transparent;
+  color: var(--status-overdue-text);
+  border-color: var(--status-overdue-border);
+}
+
+.btn-danger-outline:hover {
+  background-color: var(--status-overdue-bg);
+}
+
+.btn-success {
+  background-color: var(--status-done-text);
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #14532d;
+}
+
+/* ==========================================================================
+   Form Controls
+   ========================================================================== */
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.form-label .req {
+  color: var(--color-green-primary);
+  margin-left: 2px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  font-size: 16px;
+  color: var(--text-main);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(56, 158, 88, 0.16);
+}
+
+.form-control.is-invalid {
+  border-color: var(--status-overdue-text);
+  background-color: #fff9f8;
+}
+
+.form-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+}
+
+.field-error {
+  display: none;
+  font-size: 13.5px;
+  color: var(--status-overdue-text);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.field-error.visible {
+  display: block;
+}
+
+.form-helper {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row > * {
+  flex: 1;
+}
+
+.image-upload-wrapper {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  background-color: var(--bg-surface-alt);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.image-upload-wrapper:hover {
+  border-color: var(--color-green-primary);
+  background-color: var(--color-green-soft);
+}
+
+.image-preview-box {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-green-soft);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 42px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form-actions > * {
+  flex: 1;
+}
+
+.prototype-notice-box {
+  background: var(--color-green-soft);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--color-green-dark);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Badges & Tags (เขียว, ขาว, มินต์)
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  line-height: 1.25;
+}
+
+.badge-overdue {
+  background-color: var(--status-overdue-bg);
+  color: var(--status-overdue-text);
+  border: 1px solid var(--status-overdue-border);
+}
+
+.badge-today {
+  background-color: var(--status-today-bg);
+  color: var(--status-today-text);
+  border: 1px solid var(--status-today-border);
+}
+
+.badge-done {
+  background-color: var(--status-done-bg);
+  color: var(--status-done-text);
+  border: 1px solid var(--status-done-border);
+}
+
+.badge-info {
+  background-color: var(--status-info-bg);
+  color: var(--status-info-text);
+  border: 1px solid var(--status-info-border);
+}
+
+.badge-neutral {
+  background-color: var(--color-green-soft);
+  color: var(--color-green-dark);
+  border: 1px solid #d4ecd8;
+}
+
+.badge-earth {
+  background-color: #d1f1da;
+  color: #1b5329;
+  border: 1px solid #bce8c6;
+}
+
+/* ==========================================================================
+   Cards & Layout
+   ========================================================================== */
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-green-dark);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Summary Grid on Dashboard */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.summary-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-card.today {
+  border-left: 4px solid var(--color-green-primary);
+}
+
+.summary-card.overdue {
+  border-left: 4px solid var(--status-overdue-text);
+}
+
+.summary-card.done {
+  border-left: 4px solid var(--status-done-text);
+}
+
+.summary-info h4 {
+  font-size: 15px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.summary-info .count {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.summary-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Tasks */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.task-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.task-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-green-soft);
+  color: var(--color-green-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.task-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-main);
+}
+
+.task-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.task-actions .btn {
+  flex: 1;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-muted);
+}
+
+.empty-state-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   Plants Grid & Cards
+   ========================================================================== */
+
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 16px;
+}
+
+.search-input {
+  padding-left: 38px;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.pill-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pill-btn:hover {
+  border-color: var(--color-green-primary);
+  color: var(--color-green-primary);
+}
+
+.pill-btn.active {
+  background-color: var(--color-green-primary);
+  color: #fff;
+  border-color: var(--color-green-primary);
+}
+
+.plants-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.plant-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.plant-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.plant-card-media {
+  height: 150px;
+  background: linear-gradient(135deg, #f2faf4 0%, #e1f4e7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 64px;
+}
+
+.plant-card-media .location-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-green-dark);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.plant-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.plant-card-title {
+  font-size: 18.5px;
+  font-weight: 700;
+  color: var(--color-green-dark);
+  margin-bottom: 2px;
+}
+
+.plant-card-subtitle {
+  font-size: 14px;
+  color: var(--text-light);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.plant-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.plant-card-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+}
+
+/* ==========================================================================
+   Plant Detail Screen
+   ========================================================================== */
+
+.plant-hero-media {
+  height: 200px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #f2faf4 0%, #d8ebd9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 90px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.plant-info-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.plant-info-header h2 {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--color-green-dark);
+}
+
+.plant-info-header p {
+  color: var(--text-muted);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.detail-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.spec-item {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+}
+
+.spec-item .label {
+  font-size: 12.5px;
+  color: var(--color-green-primary);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.spec-item .value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+.care-guide-box {
+  background-color: var(--color-green-fade);
+  border: 1px solid var(--status-done-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.care-guide-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--color-green-dark);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.care-guide-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 15px;
+  color: var(--color-green-dark);
+}
+
+.care-guide-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.care-guide-disclaimer {
+  font-size: 13px;
+  color: var(--color-green-primary);
+  font-style: italic;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--status-done-border);
+}
+
+.detail-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   Calendar View
+   ========================================================================== */
+
+.calendar-view-toggle {
+  display: flex;
+  background: var(--color-green-soft);
+  padding: 3px;
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+  border: 1px solid var(--border-color);
+}
+
+.calendar-view-toggle button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 8px 6px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.calendar-view-toggle button.active {
+  background: #fff;
+  color: var(--color-green-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.calendar-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-green-dark);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.cal-day-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-green-dark);
+  padding: 8px 0;
+}
+
+.cal-day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  font-size: 15.5px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+}
+
+.cal-day-cell:hover {
+  background: var(--color-green-soft);
+  border-color: var(--color-green-light);
+}
+
+.cal-day-cell.other-month {
+  color: #9cb5a3;
+  background: #fbfdfb;
+  opacity: 0.6;
+}
+
+.cal-day-cell.today {
+  border-color: var(--color-green-primary);
+  font-weight: 800;
+  color: var(--color-green-dark);
+}
+
+.cal-day-cell.selected {
+  background-color: var(--color-green-primary) !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-green-primary);
+  position: absolute;
+  bottom: 4px;
+}
+
+.cal-day-cell.selected .cal-dot {
+  background-color: #fff;
+}
+
+.selected-date-agenda {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+}
+
+/* ==========================================================================
+   Timeline
+   ========================================================================== */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--border-color);
+}
+
+.timeline-item {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -20px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-green-primary);
+  border: 2px solid var(--bg-app);
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.timeline-date {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-green-primary);
+}
+
+.timeline-body p {
+  font-size: 15.5px;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.timeline-image-preview {
+  margin-top: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-green-soft);
+  border: 1px dashed var(--border-color);
+  padding: 10px;
+  font-size: 13.5px;
+  color: var(--color-green-dark);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   Bottom Navigation (Mobile-first)
+   ========================================================================== */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+  box-shadow: 0 -3px 14px rgba(27, 77, 46, 0.06);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  gap: 4px;
+  flex: 1;
+  height: 100%;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-item .nav-icon {
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.nav-item:hover {
+  color: var(--color-green-primary);
+  text-decoration: none;
+}
+
+.nav-item.active {
+  color: var(--color-green-primary);
+}
+
+.nav-item.active .nav-icon {
+  transform: translateY(-2px) scale(1.1);
+}
+
+/* ==========================================================================
+   Modals & Toasts
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(27, 77, 46, 0.45);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 250;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-backdrop.active {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  max-width: 480px;
+  width: 100%;
+  padding: 22px;
+  box-shadow: var(--shadow-lg);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.modal-title {
+  font-size: 19.5px;
+  font-weight: 700;
+  color: var(--color-green-dark);
+}
+
+.btn-close-modal {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-light);
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  width: 90%;
+  max-width: 420px;
+  pointer-events: none;
+}
+
+.toast {
+  background: #1e293b;
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 15px;
+  box-shadow: var(--shadow-lg);
+  margin-top: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  animation: slideUp 0.3s ease;
+  pointer-events: auto;
+  border-left: 4px solid var(--color-green-light);
+}
+
+.toast.toast-warning {
+  background: #1e293b;
+  border-left: 4px solid #f59e0b;
+}
+
+.toast.toast-success {
+  background: #143823;
+  border-left: 4px solid #72be88;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

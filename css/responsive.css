@@ -1,0 +1,592 @@
+/* ==========================================================================
+   ระบบดูแลต้นไม้ส่วนตัว - Plantory
+   Responsive Stylesheet: Tablet & Desktop Enhancements
+   โทนสีน้ำตาล ขาว เขียว
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Tablet Devices (>= 768px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  body {
+    font-size: 15.5px;
+  }
+
+  .app-container {
+    padding: 24px;
+  }
+
+  /* User chip in header */
+  .user-chip {
+    display: flex;
+  }
+
+  /* Dashboard Overview: 3-column summary cards */
+  .summary-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .quick-actions {
+    grid-template-columns: 200px 200px;
+  }
+
+  /* Plants Grid: 2 columns on tablet */
+  .plants-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .filter-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-input-wrapper {
+    flex: 1;
+    max-width: 360px;
+  }
+
+  /* Plant Detail: 2-column layout */
+  .plant-detail-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .plant-hero-media {
+    height: 280px;
+  }
+
+  /* Task Item: Inline actions */
+  .task-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .task-actions {
+    padding-top: 0;
+    border-top: none;
+    border-left: 1px dashed var(--border-color);
+    padding-left: 12px;
+    min-width: 220px;
+  }
+
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Enhancements (< 768px): ปรับขนาดฟอนต์ทุกหน้าจอให้ใหญ่ อ่านง่าย ชัดเจน สบายตาสำหรับมือถือ
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  html {
+    font-size: 18px;
+  }
+
+  body {
+    font-size: 18px;
+    line-height: 1.62;
+    -webkit-text-size-adjust: 100%;
+    padding-bottom: calc(var(--nav-height) + 28px);
+  }
+
+  /* Screen Header & General Typography */
+  .screen-title {
+    font-size: 26px !important;
+  }
+
+  .screen-topbar {
+    margin-bottom: 18px;
+  }
+
+  h1 { font-size: 26px; }
+  h2 { font-size: 23px; }
+  h3 { font-size: 21px; }
+  h4 { font-size: 18.5px; }
+
+  /* Buttons: ปรับขนาดฟอนต์และพื้นที่กดให้ใหญ่ขึ้น เหมาะกับสัมผัสบนมือถือ */
+  .btn {
+    font-size: 17.5px !important;
+    padding: 13px 22px;
+    font-weight: 600;
+  }
+
+  .btn-sm {
+    font-size: 16px !important;
+    padding: 9px 18px;
+    font-weight: 600;
+  }
+
+  .pill-btn {
+    font-size: 16.5px !important;
+    padding: 9px 18px;
+    font-weight: 600;
+  }
+
+  .btn-plantory-primary,
+  .btn-plantory-secondary {
+    font-size: 19.5px !important;
+    padding: 16px 26px;
+    font-weight: 700;
+  }
+
+  /* Form Elements: เพิ่มความสูงและขนาดฟอนต์ พิมพ์ง่าย ป้องกัน Auto-zoom */
+  .form-label {
+    font-size: 17.5px !important;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .form-control,
+  select.form-control,
+  input.form-control,
+  textarea.form-control {
+    font-size: 18px !important;
+    padding: 13px 16px;
+    min-height: 52px;
+    line-height: 1.5;
+  }
+
+  .form-helper {
+    font-size: 15px !important;
+    margin-top: 6px;
+  }
+
+  .field-error {
+    font-size: 15.5px !important;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* App Header & Navigation */
+  .brand-name {
+    font-size: 23px !important;
+  }
+
+  .brand-tagline {
+    font-size: 13.5px !important;
+  }
+
+  .notification-btn {
+    font-size: 21px !important;
+    width: 44px;
+    height: 44px;
+  }
+
+  .notification-badge {
+    font-size: 13px !important;
+    width: 22px;
+    height: 22px;
+  }
+
+  .user-chip {
+    font-size: 16px !important;
+    padding: 7px 16px;
+  }
+
+  /* Banners & Notices */
+  .prototype-banner {
+    font-size: 14.5px !important;
+    padding: 8px 12px;
+    line-height: 1.45;
+  }
+
+  .prototype-banner .pill {
+    font-size: 12.5px !important;
+  }
+
+  .prototype-notice-box {
+    font-size: 15.5px !important;
+    line-height: 1.55;
+    padding: 12px 14px;
+  }
+
+  /* Cards & General Containers */
+  .card {
+    font-size: 17.5px;
+    padding: 18px 16px;
+  }
+
+  .card-title {
+    font-size: 21px !important;
+    margin-bottom: 14px;
+  }
+
+  .card p {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* Dashboard Overview */
+  #dashGreeting {
+    font-size: 25px !important;
+  }
+
+  .summary-info h4 {
+    font-size: 17px !important;
+  }
+
+  .summary-info .count {
+    font-size: 29px !important;
+  }
+
+  .badge {
+    font-size: 14.5px !important;
+    padding: 5px 12px;
+    font-weight: 600;
+  }
+
+  /* Plant Cards (Screen 4) */
+  .plant-card-title {
+    font-size: 22px !important;
+  }
+
+  .plant-card-subtitle {
+    font-size: 16px !important;
+  }
+
+  .plant-card-media .location-tag {
+    font-size: 14.5px !important;
+    padding: 5px 14px;
+    font-weight: 600;
+  }
+
+  .plant-card-body .btn {
+    font-size: 16.5px !important;
+  }
+
+  .search-input-wrapper input {
+    font-size: 18px !important;
+  }
+
+  /* Plant Detail Screen (Screen 6) */
+  .plant-info-header h2 {
+    font-size: 28px !important;
+  }
+
+  .plant-info-header p {
+    font-size: 17px !important;
+  }
+
+  .spec-item .label {
+    font-size: 15px !important;
+    font-weight: 500;
+  }
+
+  .spec-item .value {
+    font-size: 18.5px !important;
+    font-weight: 700;
+  }
+
+  .care-guide-title {
+    font-size: 20px !important;
+  }
+
+  .care-guide-list {
+    font-size: 17px !important;
+    line-height: 1.65;
+  }
+
+  .care-guide-list li {
+    font-size: 17px !important;
+    margin-bottom: 8px;
+  }
+
+  .care-guide-disclaimer {
+    font-size: 15px !important;
+    line-height: 1.5;
+  }
+
+  .detail-actions-grid .btn {
+    font-size: 16.5px !important;
+    padding: 12px 14px;
+  }
+
+  /* Tasks & Schedule List (Screen 7 & 8) */
+  .task-item {
+    padding: 16px 14px;
+  }
+
+  .task-name {
+    font-size: 18.5px !important;
+  }
+
+  .task-meta {
+    font-size: 15.5px !important;
+  }
+
+  .task-due {
+    font-size: 15.5px !important;
+  }
+
+  .task-note {
+    font-size: 16px !important;
+    line-height: 1.5;
+  }
+
+  .task-icon {
+    font-size: 20px !important;
+    width: 42px;
+    height: 42px;
+  }
+
+  .task-actions .btn {
+    font-size: 16px !important;
+    padding: 10px 14px;
+  }
+
+  /* Calendar Screen (Screen 9) */
+  .calendar-view-toggle button {
+    font-size: 16.5px !important;
+    padding: 11px 8px;
+    font-weight: 600;
+  }
+
+  .calendar-header h3 {
+    font-size: 22px !important;
+  }
+
+  .calendar-nav-btn {
+    font-size: 22px !important;
+    width: 42px;
+    height: 42px;
+  }
+
+  .cal-day-header {
+    font-size: 16px !important;
+    font-weight: 700;
+    padding: 10px 0;
+  }
+
+  .cal-day-cell {
+    font-size: 18px !important;
+    min-height: 46px;
+    font-weight: 600;
+  }
+
+  .cal-selected-header {
+    font-size: 18.5px !important;
+  }
+
+  /* Timeline & History (Screen 10 & 12) */
+  .timeline-date {
+    font-size: 16px !important;
+    font-weight: 700;
+  }
+
+  .timeline-header span {
+    font-size: 16.5px !important;
+  }
+
+  .timeline-body p {
+    font-size: 17px !important;
+    line-height: 1.6;
+  }
+
+  .timeline-image-preview {
+    font-size: 15.5px !important;
+    padding: 8px 12px;
+  }
+
+  .timeline-image-preview span {
+    font-size: 15.5px !important;
+  }
+
+  /* Profile Screen (Screen 13) */
+  #profileNameDisplay {
+    font-size: 25px !important;
+  }
+
+  #profileEmailDisplay {
+    font-size: 16.5px !important;
+  }
+
+  #profilePlantCount,
+  #profileTaskCount {
+    font-size: 24px !important;
+  }
+
+  /* Bottom Navigation Bar */
+  .bottom-nav {
+    height: 78px;
+  }
+
+  .nav-item {
+    font-size: 14px !important;
+    font-weight: 600;
+  }
+
+  .nav-item .nav-icon {
+    font-size: 25px !important;
+  }
+
+  /* Modals */
+  .modal-title {
+    font-size: 22px !important;
+  }
+
+  .modal-box {
+    padding: 26px 20px;
+    font-size: 17px;
+  }
+
+  .modal-box p {
+    font-size: 17px !important;
+    line-height: 1.6;
+  }
+
+  .btn-close-modal {
+    font-size: 26px;
+  }
+
+  /* Toast Notification */
+  .toast {
+    font-size: 16.5px !important;
+    padding: 14px 18px;
+  }
+
+  .toast * {
+    font-size: inherit;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small Mobile Devices (<= 480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .phone-device {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: calc(100vh - 40px);
+    padding: 20px 20px 28px;
+    max-width: 100%;
+  }
+
+  .phone-notch {
+    display: none;
+  }
+
+  .plantory-welcome-screen {
+    padding: 0 0 20px;
+  }
+
+  .btn-plantory-primary,
+  .btn-plantory-secondary {
+    font-size: 20px !important;
+    padding: 16px 26px;
+  }
+
+  .plantory-title {
+    font-size: 40px !important;
+  }
+
+  .plantory-tagline {
+    font-size: 19.5px !important;
+  }
+
+  .diagram-pill-title {
+    font-size: 18px !important;
+  }
+
+  .diagram-pill-desc {
+    font-size: 16px !important;
+  }
+
+  .auth-sheet-title {
+    font-size: 24px !important;
+  }
+
+  .auth-toggle-link {
+    font-size: 16px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Desktop Devices (>= 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  body {
+    padding-bottom: 40px;
+  }
+
+  .app-container {
+    padding: 32px 20px;
+  }
+
+  /* Header adjustments */
+  .brand {
+    font-size: 19px;
+  }
+
+  /* Plants Grid: 3 columns on desktop */
+  .plants-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .plant-card-media {
+    height: 180px;
+  }
+
+  /* Dashboard multi-column arrangement */
+  .dashboard-columns {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Calendar page layout */
+  .calendar-page-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Bottom nav transforms to sleek floating navigation pill on desktop */
+  .bottom-nav {
+    max-width: 520px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 25px -4px rgba(27, 77, 46, 0.12);
+    padding: 0 18px;
+    background-color: rgba(255, 255, 255, 0.98);
+  }
+
+  .nav-item {
+    flex-direction: row;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .nav-item .nav-icon {
+    font-size: 18px;
+  }
+
+  /* Plantory Welcome screen on desktop */
+  .plantory-welcome-screen {
+    padding: 30px 16px 50px;
+  }
+
+  .phone-device {
+    max-width: 390px;
+    min-height: 700px;
+    padding: 24px 28px 32px;
+    box-shadow: 
+      0 26px 54px -10px rgba(27, 77, 46, 0.25),
+      0 12px 24px -6px rgba(0, 0, 0, 0.18),
+      0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  }
+}
